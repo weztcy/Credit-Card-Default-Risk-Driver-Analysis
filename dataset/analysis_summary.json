@@ -1,0 +1,1418 @@
+{
+  "metadata": {
+    "project_title": "Credit Card Default Risk Driver Analysis",
+    "method": "Python",
+    "raw_rows": 30000,
+    "raw_columns": 25,
+    "cleaned_rows": 30000,
+    "cleaned_columns": 30,
+    "transformed_rows": 30000,
+    "transformed_columns": 50
+  },
+  "profiling": {
+    "rows": 30000,
+    "columns": 25,
+    "total_cells": 750000,
+    "missing_cells": 0,
+    "completeness_pct": 100.0,
+    "id_unique_count": 30000,
+    "exact_row_duplicates": 0,
+    "profile_duplicates_excl_id": 35,
+    "education_undocumented_codes": {
+      "0": 14,
+      "5": 280,
+      "6": 51,
+      "total": 345,
+      "pct": 1.15
+    },
+    "marriage_undocumented_codes": {
+      "0": 54,
+      "pct": 0.18
+    },
+    "negative_bill_counts": {
+      "BILL_AMT1": 590,
+      "BILL_AMT2": 669,
+      "BILL_AMT3": 655,
+      "BILL_AMT4": 675,
+      "BILL_AMT5": 655,
+      "BILL_AMT6": 688
+    },
+    "any_negative_bill_clients": 1930,
+    "over_limit_counts": {
+      "BILL_AMT1": 2115,
+      "BILL_AMT2": 1940,
+      "BILL_AMT3": 1583,
+      "BILL_AMT4": 1018,
+      "BILL_AMT5": 820,
+      "BILL_AMT6": 798
+    },
+    "any_over_limit_clients": 3931,
+    "descriptive_stats": {
+      "LIMIT_BAL": {
+        "count": 30000,
+        "mean": 167484.32,
+        "std": 129747.66,
+        "min": 10000.0,
+        "p25": 50000.0,
+        "median": 140000.0,
+        "p75": 240000.0,
+        "max": 1000000.0,
+        "skew": 0.993
+      },
+      "AGE": {
+        "count": 30000,
+        "mean": 35.49,
+        "std": 9.22,
+        "min": 21.0,
+        "p25": 28.0,
+        "median": 34.0,
+        "p75": 41.0,
+        "max": 79.0,
+        "skew": 0.732
+      },
+      "BILL_AMT1": {
+        "count": 30000,
+        "mean": 51223.33,
+        "std": 73635.86,
+        "min": -165580.0,
+        "p25": 3558.75,
+        "median": 22381.5,
+        "p75": 67091.0,
+        "max": 964511.0,
+        "skew": 2.664
+      },
+      "BILL_AMT2": {
+        "count": 30000,
+        "mean": 49179.08,
+        "std": 71173.77,
+        "min": -69777.0,
+        "p25": 2984.75,
+        "median": 21200.0,
+        "p75": 64006.25,
+        "max": 983931.0,
+        "skew": 2.705
+      },
+      "BILL_AMT3": {
+        "count": 30000,
+        "mean": 47013.15,
+        "std": 69349.39,
+        "min": -157264.0,
+        "p25": 2666.25,
+        "median": 20088.5,
+        "p75": 60164.75,
+        "max": 1664089.0,
+        "skew": 3.088
+      },
+      "BILL_AMT4": {
+        "count": 30000,
+        "mean": 43262.95,
+        "std": 64332.86,
+        "min": -170000.0,
+        "p25": 2326.75,
+        "median": 19052.0,
+        "p75": 54506.0,
+        "max": 891586.0,
+        "skew": 2.822
+      },
+      "BILL_AMT5": {
+        "count": 30000,
+        "mean": 40311.4,
+        "std": 60797.16,
+        "min": -81334.0,
+        "p25": 1763.0,
+        "median": 18104.5,
+        "p75": 50190.5,
+        "max": 927171.0,
+        "skew": 2.876
+      },
+      "BILL_AMT6": {
+        "count": 30000,
+        "mean": 38871.76,
+        "std": 59554.11,
+        "min": -339603.0,
+        "p25": 1256.0,
+        "median": 17071.0,
+        "p75": 49198.25,
+        "max": 961664.0,
+        "skew": 2.847
+      },
+      "PAY_AMT1": {
+        "count": 30000,
+        "mean": 5663.58,
+        "std": 16563.28,
+        "min": 0.0,
+        "p25": 1000.0,
+        "median": 2100.0,
+        "p75": 5006.0,
+        "max": 873552.0,
+        "skew": 14.668
+      },
+      "PAY_AMT2": {
+        "count": 30000,
+        "mean": 5921.16,
+        "std": 23040.87,
+        "min": 0.0,
+        "p25": 833.0,
+        "median": 2009.0,
+        "p75": 5000.0,
+        "max": 1684259.0,
+        "skew": 30.454
+      },
+      "PAY_AMT3": {
+        "count": 30000,
+        "mean": 5225.68,
+        "std": 17606.96,
+        "min": 0.0,
+        "p25": 390.0,
+        "median": 1800.0,
+        "p75": 4505.0,
+        "max": 896040.0,
+        "skew": 17.217
+      },
+      "PAY_AMT4": {
+        "count": 30000,
+        "mean": 4826.08,
+        "std": 15666.16,
+        "min": 0.0,
+        "p25": 296.0,
+        "median": 1500.0,
+        "p75": 4013.25,
+        "max": 621000.0,
+        "skew": 12.905
+      },
+      "PAY_AMT5": {
+        "count": 30000,
+        "mean": 4799.39,
+        "std": 15278.31,
+        "min": 0.0,
+        "p25": 252.5,
+        "median": 1500.0,
+        "p75": 4031.5,
+        "max": 426529.0,
+        "skew": 11.127
+      },
+      "PAY_AMT6": {
+        "count": 30000,
+        "mean": 5215.5,
+        "std": 17777.47,
+        "min": 0.0,
+        "p25": 117.75,
+        "median": 1500.0,
+        "p75": 4000.0,
+        "max": 528666.0,
+        "skew": 10.641
+      }
+    },
+    "iqr_outliers": {
+      "LIMIT_BAL": {
+        "q1": 50000.0,
+        "q3": 240000.0,
+        "iqr": 190000.0,
+        "lower_bound": -235000.0,
+        "upper_bound": 525000.0,
+        "outliers_below": 0,
+        "outliers_above": 167,
+        "outliers_total": 167,
+        "outliers_pct": 0.56
+      },
+      "AGE": {
+        "q1": 28.0,
+        "q3": 41.0,
+        "iqr": 13.0,
+        "lower_bound": 8.5,
+        "upper_bound": 60.5,
+        "outliers_below": 0,
+        "outliers_above": 272,
+        "outliers_total": 272,
+        "outliers_pct": 0.91
+      },
+      "BILL_AMT1": {
+        "q1": 3558.75,
+        "q3": 67091.0,
+        "iqr": 63532.25,
+        "lower_bound": -91739.62,
+        "upper_bound": 162389.38,
+        "outliers_below": 2,
+        "outliers_above": 2398,
+        "outliers_total": 2400,
+        "outliers_pct": 8.0
+      },
+      "BILL_AMT2": {
+        "q1": 2984.75,
+        "q3": 64006.25,
+        "iqr": 61021.5,
+        "lower_bound": -88547.5,
+        "upper_bound": 155538.5,
+        "outliers_below": 0,
+        "outliers_above": 2395,
+        "outliers_total": 2395,
+        "outliers_pct": 7.98
+      },
+      "BILL_AMT3": {
+        "q1": 2666.25,
+        "q3": 60164.75,
+        "iqr": 57498.5,
+        "lower_bound": -83581.5,
+        "upper_bound": 146412.5,
+        "outliers_below": 1,
+        "outliers_above": 2468,
+        "outliers_total": 2469,
+        "outliers_pct": 8.23
+      },
+      "BILL_AMT4": {
+        "q1": 2326.75,
+        "q3": 54506.0,
+        "iqr": 52179.25,
+        "lower_bound": -75942.12,
+        "upper_bound": 132774.88,
+        "outliers_below": 2,
+        "outliers_above": 2620,
+        "outliers_total": 2622,
+        "outliers_pct": 8.74
+      },
+      "BILL_AMT5": {
+        "q1": 1763.0,
+        "q3": 50190.5,
+        "iqr": 48427.5,
+        "lower_bound": -70878.25,
+        "upper_bound": 122831.75,
+        "outliers_below": 1,
+        "outliers_above": 2724,
+        "outliers_total": 2725,
+        "outliers_pct": 9.08
+      },
+      "BILL_AMT6": {
+        "q1": 1256.0,
+        "q3": 49198.25,
+        "iqr": 47942.25,
+        "lower_bound": -70657.38,
+        "upper_bound": 121111.62,
+        "outliers_below": 5,
+        "outliers_above": 2688,
+        "outliers_total": 2693,
+        "outliers_pct": 8.98
+      },
+      "PAY_AMT1": {
+        "q1": 1000.0,
+        "q3": 5006.0,
+        "iqr": 4006.0,
+        "lower_bound": -5009.0,
+        "upper_bound": 11015.0,
+        "outliers_below": 0,
+        "outliers_above": 2745,
+        "outliers_total": 2745,
+        "outliers_pct": 9.15
+      },
+      "PAY_AMT2": {
+        "q1": 833.0,
+        "q3": 5000.0,
+        "iqr": 4167.0,
+        "lower_bound": -5417.5,
+        "upper_bound": 11250.5,
+        "outliers_below": 0,
+        "outliers_above": 2714,
+        "outliers_total": 2714,
+        "outliers_pct": 9.05
+      },
+      "PAY_AMT3": {
+        "q1": 390.0,
+        "q3": 4505.0,
+        "iqr": 4115.0,
+        "lower_bound": -5782.5,
+        "upper_bound": 10677.5,
+        "outliers_below": 0,
+        "outliers_above": 2598,
+        "outliers_total": 2598,
+        "outliers_pct": 8.66
+      },
+      "PAY_AMT4": {
+        "q1": 296.0,
+        "q3": 4013.25,
+        "iqr": 3717.25,
+        "lower_bound": -5279.88,
+        "upper_bound": 9589.12,
+        "outliers_below": 0,
+        "outliers_above": 2994,
+        "outliers_total": 2994,
+        "outliers_pct": 9.98
+      },
+      "PAY_AMT5": {
+        "q1": 252.5,
+        "q3": 4031.5,
+        "iqr": 3779.0,
+        "lower_bound": -5416.0,
+        "upper_bound": 9700.0,
+        "outliers_below": 0,
+        "outliers_above": 2945,
+        "outliers_total": 2945,
+        "outliers_pct": 9.82
+      },
+      "PAY_AMT6": {
+        "q1": 117.75,
+        "q3": 4000.0,
+        "iqr": 3882.25,
+        "lower_bound": -5705.62,
+        "upper_bound": 9823.38,
+        "outliers_below": 0,
+        "outliers_above": 2958,
+        "outliers_total": 2958,
+        "outliers_pct": 9.86
+      }
+    }
+  },
+  "kpis": {
+    "total_clients": 30000,
+    "total_defaults": 6636,
+    "total_non_defaults": 23364,
+    "default_rate_pct": 22.12,
+    "total_limit_exposure": 5024529680.0,
+    "default_limit_exposure": 863407680.0,
+    "default_limit_share_pct": 17.18,
+    "total_bill_m1": 1536699927.0,
+    "default_bill_m1": 321906801.0,
+    "median_limit_bal": 140000.0,
+    "mean_limit_bal": 167484.32,
+    "mean_avg_utilization_pct": 37.3,
+    "median_avg_utilization_pct": 28.48,
+    "ever_delinquent_clients": 10069,
+    "ever_delinquent_pct": 33.56
+  },
+  "segments": {
+    "sex_label": [
+      {
+        "segment": "Laki-laki",
+        "clients": 11888,
+        "defaults": 2873,
+        "default_rate_pct": 24.17,
+        "client_share_pct": 39.63,
+        "default_share_pct": 43.29,
+        "avg_limit": 163519.83,
+        "median_limit": 130000.0,
+        "avg_bill_m1": 54281.0,
+        "avg_util_pct": 40.3,
+        "total_limit": 1943923680.0
+      },
+      {
+        "segment": "Perempuan",
+        "clients": 18112,
+        "defaults": 3763,
+        "default_rate_pct": 20.78,
+        "client_share_pct": 60.37,
+        "default_share_pct": 56.71,
+        "avg_limit": 170086.46,
+        "median_limit": 150000.0,
+        "avg_bill_m1": 49216.4,
+        "avg_util_pct": 35.34,
+        "total_limit": 3080606000.0
+      }
+    ],
+    "education_label": [
+      {
+        "segment": "Lainnya",
+        "clients": 468,
+        "defaults": 33,
+        "default_rate_pct": 7.05,
+        "client_share_pct": 1.56,
+        "default_share_pct": 0.5,
+        "avg_limit": 181316.24,
+        "median_limit": 170000.0,
+        "avg_bill_m1": 72493.75,
+        "avg_util_pct": 39.22,
+        "total_limit": 84856000.0
+      },
+      {
+        "segment": "Pascasarjana",
+        "clients": 10585,
+        "defaults": 2036,
+        "default_rate_pct": 19.23,
+        "client_share_pct": 35.28,
+        "default_share_pct": 30.68,
+        "avg_limit": 212956.07,
+        "median_limit": 200000.0,
+        "avg_bill_m1": 48825.44,
+        "avg_util_pct": 27.48,
+        "total_limit": 2254140000.0
+      },
+      {
+        "segment": "SMA",
+        "clients": 4917,
+        "defaults": 1237,
+        "default_rate_pct": 25.16,
+        "client_share_pct": 16.39,
+        "default_share_pct": 18.64,
+        "avg_limit": 126550.27,
+        "median_limit": 80000.0,
+        "avg_bill_m1": 47563.55,
+        "avg_util_pct": 43.68,
+        "total_limit": 622247680.0
+      },
+      {
+        "segment": "Sarjana",
+        "clients": 14030,
+        "defaults": 3330,
+        "default_rate_pct": 23.73,
+        "client_share_pct": 46.77,
+        "default_share_pct": 50.18,
+        "avg_limit": 147062.44,
+        "median_limit": 110000.0,
+        "avg_bill_m1": 53605.53,
+        "avg_util_pct": 42.42,
+        "total_limit": 2063286000.0
+      }
+    ],
+    "marriage_label": [
+      {
+        "segment": "Lainnya",
+        "clients": 377,
+        "defaults": 89,
+        "default_rate_pct": 23.61,
+        "client_share_pct": 1.26,
+        "default_share_pct": 1.34,
+        "avg_limit": 103076.92,
+        "median_limit": 60000.0,
+        "avg_bill_m1": 39913.75,
+        "avg_util_pct": 43.59,
+        "total_limit": 38860000.0
+      },
+      {
+        "segment": "Lajang",
+        "clients": 15964,
+        "defaults": 3341,
+        "default_rate_pct": 20.93,
+        "client_share_pct": 53.21,
+        "default_share_pct": 50.35,
+        "avg_limit": 156413.66,
+        "median_limit": 130000.0,
+        "avg_bill_m1": 49749.41,
+        "avg_util_pct": 38.67,
+        "total_limit": 2496987680.0
+      },
+      {
+        "segment": "Menikah",
+        "clients": 13659,
+        "defaults": 3206,
+        "default_rate_pct": 23.47,
+        "client_share_pct": 45.53,
+        "default_share_pct": 48.31,
+        "avg_limit": 182200.89,
+        "median_limit": 160000.0,
+        "avg_bill_m1": 53258.13,
+        "avg_util_pct": 35.54,
+        "total_limit": 2488682000.0
+      }
+    ],
+    "age_group": [
+      {
+        "segment": "21–29",
+        "clients": 9618,
+        "defaults": 2197,
+        "default_rate_pct": 22.84,
+        "client_share_pct": 32.06,
+        "default_share_pct": 33.11,
+        "avg_limit": 124208.78,
+        "median_limit": 90000.0,
+        "avg_bill_m1": 44198.64,
+        "avg_util_pct": 42.01,
+        "total_limit": 1194640000.0
+      },
+      {
+        "segment": "30–39",
+        "clients": 11238,
+        "defaults": 2276,
+        "default_rate_pct": 20.25,
+        "client_share_pct": 37.46,
+        "default_share_pct": 34.3,
+        "avg_limit": 197001.25,
+        "median_limit": 180000.0,
+        "avg_bill_m1": 54753.27,
+        "avg_util_pct": 33.35,
+        "total_limit": 2213900000.0
+      },
+      {
+        "segment": "40–49",
+        "clients": 6464,
+        "defaults": 1485,
+        "default_rate_pct": 22.97,
+        "client_share_pct": 21.55,
+        "default_share_pct": 22.38,
+        "avg_limit": 180785.84,
+        "median_limit": 160000.0,
+        "avg_bill_m1": 53692.43,
+        "avg_util_pct": 35.9,
+        "total_limit": 1168599680.0
+      },
+      {
+        "segment": "50–59",
+        "clients": 2341,
+        "defaults": 582,
+        "default_rate_pct": 24.86,
+        "client_share_pct": 7.8,
+        "default_share_pct": 8.77,
+        "avg_limit": 163908.59,
+        "median_limit": 120000.0,
+        "avg_bill_m1": 54227.76,
+        "avg_util_pct": 40.55,
+        "total_limit": 383710000.0
+      },
+      {
+        "segment": "60+",
+        "clients": 339,
+        "defaults": 96,
+        "default_rate_pct": 28.32,
+        "client_share_pct": 1.13,
+        "default_share_pct": 1.45,
+        "avg_limit": 187846.61,
+        "median_limit": 160000.0,
+        "avg_bill_m1": 65678.82,
+        "avg_util_pct": 39.28,
+        "total_limit": 63680000.0
+      }
+    ],
+    "limit_tier": [
+      {
+        "segment": "Menengah Atas (140K–240K)",
+        "clients": 7643,
+        "defaults": 1326,
+        "default_rate_pct": 17.35,
+        "client_share_pct": 25.48,
+        "default_share_pct": 19.98,
+        "avg_limit": 192429.67,
+        "median_limit": 200000.0,
+        "avg_bill_m1": 56082.93,
+        "avg_util_pct": 26.0,
+        "total_limit": 1470740000.0
+      },
+      {
+        "segment": "Menengah Bawah (50K–140K)",
+        "clients": 7614,
+        "defaults": 1882,
+        "default_rate_pct": 24.72,
+        "client_share_pct": 25.38,
+        "default_share_pct": 28.36,
+        "avg_limit": 97301.02,
+        "median_limit": 100000.0,
+        "avg_bill_m1": 49227.97,
+        "avg_util_pct": 44.95,
+        "total_limit": 740850000.0
+      },
+      {
+        "segment": "Rendah (<=50K)",
+        "clients": 7676,
+        "defaults": 2440,
+        "default_rate_pct": 31.79,
+        "client_share_pct": 25.59,
+        "default_share_pct": 36.77,
+        "avg_limit": 35204.79,
+        "median_limit": 30000.0,
+        "avg_bill_m1": 22411.44,
+        "avg_util_pct": 56.97,
+        "total_limit": 270232000.0
+      },
+      {
+        "segment": "Tinggi (>240K)",
+        "clients": 7067,
+        "defaults": 988,
+        "default_rate_pct": 13.98,
+        "client_share_pct": 23.56,
+        "default_share_pct": 14.89,
+        "avg_limit": 359800.15,
+        "median_limit": 350000.0,
+        "avg_bill_m1": 79412.22,
+        "avg_util_pct": 19.93,
+        "total_limit": 2542707680.0
+      }
+    ],
+    "recent_pay_status_label": [
+      {
+        "segment": "Lunas Penuh (-1)",
+        "clients": 5686,
+        "defaults": 954,
+        "default_rate_pct": 16.78,
+        "client_share_pct": 18.95,
+        "default_share_pct": 14.38,
+        "avg_limit": 206769.26,
+        "median_limit": 200000.0,
+        "avg_bill_m1": 10484.8,
+        "avg_util_pct": 8.33,
+        "total_limit": 1175690000.0
+      },
+      {
+        "segment": "Revolving Tepat Waktu (0)",
+        "clients": 14737,
+        "defaults": 1888,
+        "default_rate_pct": 12.81,
+        "client_share_pct": 49.12,
+        "default_share_pct": 28.45,
+        "avg_limit": 154265.03,
+        "median_limit": 120000.0,
+        "avg_bill_m1": 78417.89,
+        "avg_util_pct": 51.29,
+        "total_limit": 2273403680.0
+      },
+      {
+        "segment": "Terlambat 1 Bulan (1)",
+        "clients": 3688,
+        "defaults": 1252,
+        "default_rate_pct": 33.95,
+        "client_share_pct": 12.29,
+        "default_share_pct": 18.87,
+        "avg_limit": 148796.1,
+        "median_limit": 120000.0,
+        "avg_bill_m1": 27153.14,
+        "avg_util_pct": 31.0,
+        "total_limit": 548760000.0
+      },
+      {
+        "segment": "Terlambat 2+ Bulan (2+)",
+        "clients": 3130,
+        "defaults": 2177,
+        "default_rate_pct": 69.55,
+        "client_share_pct": 10.43,
+        "default_share_pct": 32.81,
+        "avg_limit": 107299.04,
+        "median_limit": 80000.0,
+        "avg_bill_m1": 62951.48,
+        "avg_util_pct": 60.12,
+        "total_limit": 335846000.0
+      },
+      {
+        "segment": "Tidak Aktif (-2)",
+        "clients": 2759,
+        "defaults": 365,
+        "default_rate_pct": 13.23,
+        "client_share_pct": 9.2,
+        "default_share_pct": 5.5,
+        "avg_limit": 250391.45,
+        "median_limit": 230000.0,
+        "avg_bill_m1": 8793.05,
+        "avg_util_pct": 4.86,
+        "total_limit": 690830000.0
+      }
+    ],
+    "delinquent_months_count": [
+      {
+        "segment": "0.0",
+        "clients": 19931,
+        "defaults": 2334,
+        "default_rate_pct": 11.71,
+        "client_share_pct": 66.44,
+        "default_share_pct": 35.17,
+        "avg_limit": 187259.43,
+        "median_limit": 160000.0,
+        "avg_bill_m1": 55865.76,
+        "avg_util_pct": 33.97,
+        "total_limit": 3732267680.0
+      },
+      {
+        "segment": "1.0",
+        "clients": 4426,
+        "defaults": 1320,
+        "default_rate_pct": 29.82,
+        "client_share_pct": 14.75,
+        "default_share_pct": 19.89,
+        "avg_limit": 158388.16,
+        "median_limit": 130000.0,
+        "avg_bill_m1": 31428.31,
+        "avg_util_pct": 29.58,
+        "total_limit": 701026000.0
+      },
+      {
+        "segment": "2.0",
+        "clients": 1899,
+        "defaults": 736,
+        "default_rate_pct": 38.76,
+        "client_share_pct": 6.33,
+        "default_share_pct": 11.09,
+        "avg_limit": 122588.73,
+        "median_limit": 80000.0,
+        "avg_bill_m1": 49409.15,
+        "avg_util_pct": 47.29,
+        "total_limit": 232796000.0
+      },
+      {
+        "segment": "3.0",
+        "clients": 1154,
+        "defaults": 587,
+        "default_rate_pct": 50.87,
+        "client_share_pct": 3.85,
+        "default_share_pct": 8.85,
+        "avg_limit": 105173.31,
+        "median_limit": 70000.0,
+        "avg_bill_m1": 50128.25,
+        "avg_util_pct": 53.62,
+        "total_limit": 121370000.0
+      },
+      {
+        "segment": "4.0",
+        "clients": 951,
+        "defaults": 545,
+        "default_rate_pct": 57.31,
+        "client_share_pct": 3.17,
+        "default_share_pct": 8.21,
+        "avg_limit": 87392.22,
+        "median_limit": 50000.0,
+        "avg_bill_m1": 47055.63,
+        "avg_util_pct": 61.45,
+        "total_limit": 83110000.0
+      },
+      {
+        "segment": "5.0",
+        "clients": 298,
+        "defaults": 171,
+        "default_rate_pct": 57.38,
+        "client_share_pct": 0.99,
+        "default_share_pct": 2.58,
+        "avg_limit": 93422.82,
+        "median_limit": 60000.0,
+        "avg_bill_m1": 53804.17,
+        "avg_util_pct": 62.16,
+        "total_limit": 27840000.0
+      },
+      {
+        "segment": "6.0",
+        "clients": 1341,
+        "defaults": 943,
+        "default_rate_pct": 70.32,
+        "client_share_pct": 4.47,
+        "default_share_pct": 14.21,
+        "avg_limit": 94049.22,
+        "median_limit": 70000.0,
+        "avg_bill_m1": 53451.36,
+        "avg_util_pct": 61.6,
+        "total_limit": 126120000.0
+      }
+    ],
+    "risk_segment": [
+      {
+        "segment": "Risiko Kritis",
+        "clients": 8380,
+        "defaults": 3880,
+        "default_rate_pct": 46.3,
+        "client_share_pct": 27.93,
+        "default_share_pct": 58.47,
+        "avg_limit": 113168.5,
+        "median_limit": 80000.0,
+        "avg_bill_m1": 50021.99,
+        "avg_util_pct": 52.08,
+        "total_limit": 948352000.0
+      },
+      {
+        "segment": "Risiko Menengah",
+        "clients": 3990,
+        "defaults": 577,
+        "default_rate_pct": 14.46,
+        "client_share_pct": 13.3,
+        "default_share_pct": 8.69,
+        "avg_limit": 122021.97,
+        "median_limit": 80000.0,
+        "avg_bill_m1": 115088.3,
+        "avg_util_pct": 86.57,
+        "total_limit": 486867680.0
+      },
+      {
+        "segment": "Risiko Rendah",
+        "clients": 15941,
+        "defaults": 1757,
+        "default_rate_pct": 11.02,
+        "client_share_pct": 53.14,
+        "default_share_pct": 26.48,
+        "avg_limit": 203588.23,
+        "median_limit": 180000.0,
+        "avg_bill_m1": 41042.48,
+        "avg_util_pct": 20.8,
+        "total_limit": 3245400000.0
+      },
+      {
+        "segment": "Risiko Tinggi",
+        "clients": 1689,
+        "defaults": 422,
+        "default_rate_pct": 24.99,
+        "client_share_pct": 5.63,
+        "default_share_pct": 6.36,
+        "avg_limit": 203617.53,
+        "median_limit": 200000.0,
+        "avg_bill_m1": 2400.97,
+        "avg_util_pct": 3.41,
+        "total_limit": 343910000.0
+      }
+    ]
+  },
+  "chi2_tests": {
+    "sex_label": {
+      "chi2": 47.7088,
+      "p_value": 4.9447e-12,
+      "cramers_v": 0.0399,
+      "dof": 1
+    },
+    "education_label": {
+      "chi2": 160.41,
+      "p_value": 1.4951e-34,
+      "cramers_v": 0.0731,
+      "dof": 3
+    },
+    "marriage_label": {
+      "chi2": 28.1303,
+      "p_value": 7.7907e-07,
+      "cramers_v": 0.0306,
+      "dof": 2
+    },
+    "age_group": {
+      "chi2": 46.1653,
+      "p_value": 2.2753e-09,
+      "cramers_v": 0.0392,
+      "dof": 4
+    },
+    "limit_tier": {
+      "chi2": 819.0162,
+      "p_value": 3.2509e-177,
+      "cramers_v": 0.1652,
+      "dof": 3
+    },
+    "recent_pay_status_label": {
+      "chi2": 5349.346,
+      "p_value": 0.0,
+      "cramers_v": 0.4223,
+      "dof": 4
+    },
+    "delinquent_months_count": {
+      "chi2": 4971.9948,
+      "p_value": 0.0,
+      "cramers_v": 0.4071,
+      "dof": 6
+    },
+    "risk_segment": {
+      "chi2": 4127.9115,
+      "p_value": 0.0,
+      "cramers_v": 0.3709,
+      "dof": 3
+    }
+  },
+  "monthly_trajectory": [
+    {
+      "month_code": "M6",
+      "label": "Bulan 1 (M6)",
+      "overall_avg_bill": 38871.76,
+      "overall_avg_pay": 5215.5,
+      "overall_delinquent_rate_pct": 10.26,
+      "default_avg_bill": 38271.44,
+      "non_default_avg_bill": 39042.27,
+      "default_avg_pay": 3441.48,
+      "non_default_avg_pay": 5719.37,
+      "default_delinquent_rate_pct": 24.28,
+      "non_default_delinquent_rate_pct": 6.28
+    },
+    {
+      "month_code": "M5",
+      "label": "Bulan 2 (M5)",
+      "overall_avg_bill": 40311.4,
+      "overall_avg_pay": 4799.39,
+      "overall_delinquent_rate_pct": 9.89,
+      "default_avg_bill": 39540.19,
+      "non_default_avg_bill": 40530.45,
+      "default_avg_pay": 3219.14,
+      "non_default_avg_pay": 5248.22,
+      "default_delinquent_rate_pct": 24.85,
+      "non_default_delinquent_rate_pct": 5.65
+    },
+    {
+      "month_code": "M4",
+      "label": "Bulan 3 (M4)",
+      "overall_avg_bill": 43262.95,
+      "overall_avg_pay": 4826.08,
+      "overall_delinquent_rate_pct": 11.7,
+      "default_avg_bill": 42036.95,
+      "non_default_avg_bill": 43611.17,
+      "default_avg_pay": 3155.63,
+      "non_default_avg_pay": 5300.53,
+      "default_delinquent_rate_pct": 28.32,
+      "non_default_delinquent_rate_pct": 6.98
+    },
+    {
+      "month_code": "M3",
+      "label": "Bulan 4 (M3)",
+      "overall_avg_bill": 47013.15,
+      "overall_avg_pay": 5225.68,
+      "overall_delinquent_rate_pct": 14.04,
+      "default_avg_bill": 45181.6,
+      "non_default_avg_bill": 47533.37,
+      "default_avg_pay": 3367.35,
+      "non_default_avg_pay": 5753.5,
+      "default_delinquent_rate_pct": 33.18,
+      "non_default_delinquent_rate_pct": 8.61
+    },
+    {
+      "month_code": "M2",
+      "label": "Bulan 5 (M2)",
+      "overall_avg_bill": 49179.08,
+      "overall_avg_pay": 5921.16,
+      "overall_delinquent_rate_pct": 14.79,
+      "default_avg_bill": 47283.62,
+      "non_default_avg_bill": 49717.44,
+      "default_avg_pay": 3388.65,
+      "non_default_avg_pay": 6640.47,
+      "default_delinquent_rate_pct": 37.31,
+      "non_default_delinquent_rate_pct": 8.4
+    },
+    {
+      "month_code": "M1",
+      "label": "Bulan 6 (M1)",
+      "overall_avg_bill": 51223.33,
+      "overall_avg_pay": 5663.58,
+      "overall_delinquent_rate_pct": 22.73,
+      "default_avg_bill": 48509.16,
+      "non_default_avg_bill": 51994.23,
+      "default_avg_pay": 3397.04,
+      "non_default_avg_pay": 6307.34,
+      "default_delinquent_rate_pct": 51.67,
+      "non_default_delinquent_rate_pct": 14.51
+    }
+  ],
+  "mann_whitney_tests": {
+    "LIMIT_BAL": {
+      "non_default_median": 150000.0,
+      "default_median": 90000.0,
+      "non_default_mean": 178099.7261,
+      "default_mean": 130109.6564,
+      "u_statistic": 95786286.5,
+      "p_value": 1.2255e-189,
+      "rank_biserial_r": -0.2356
+    },
+    "AGE": {
+      "non_default_median": 34.0,
+      "default_median": 34.0,
+      "non_default_mean": 35.4173,
+      "default_mean": 35.7257,
+      "u_statistic": 76966879.5,
+      "p_value": 0.3725,
+      "rank_biserial_r": 0.0072
+    },
+    "BILL_AMT1": {
+      "non_default_median": 23119.5,
+      "default_median": 20185.0,
+      "non_default_mean": 51994.2273,
+      "default_mean": 48509.1623,
+      "u_statistic": 80252445.5,
+      "p_value": 1.151e-05,
+      "rank_biserial_r": -0.0352
+    },
+    "PAY_AMT1": {
+      "non_default_median": 2459.5,
+      "default_median": 1636.0,
+      "non_default_mean": 6307.3374,
+      "default_mean": 3397.0442,
+      "u_statistic": 94780733.0,
+      "p_value": 4.6167e-170,
+      "rank_biserial_r": -0.2226
+    },
+    "avg_bill_amt": {
+      "non_default_median": 21443.42,
+      "default_median": 19781.335,
+      "non_default_mean": 45404.818,
+      "default_mean": 43470.4926,
+      "u_statistic": 80414868.0,
+      "p_value": 3.369e-06,
+      "rank_biserial_r": -0.0373
+    },
+    "avg_pay_amt": {
+      "non_default_median": 2754.0,
+      "default_median": 1612.42,
+      "non_default_mean": 5828.2368,
+      "default_mean": 3328.2156,
+      "u_statistic": 96299484.0,
+      "p_value": 7.4256e-200,
+      "rank_biserial_r": -0.2422
+    },
+    "avg_utilization": {
+      "non_default_median": 0.2417,
+      "default_median": 0.4627,
+      "non_default_mean": 0.3514,
+      "default_mean": 0.4493,
+      "u_statistic": 67610126.5,
+      "p_value": 4.5941e-57,
+      "rank_biserial_r": 0.1279
+    },
+    "payment_to_bill_ratio": {
+      "non_default_median": 0.1197,
+      "default_median": 0.0597,
+      "non_default_mean": 0.4106,
+      "default_mean": 0.288,
+      "u_statistic": 84499400.0,
+      "p_value": 2.0485e-117,
+      "rank_biserial_r": -0.1898
+    },
+    "delinquent_months_count": {
+      "non_default_median": 0.0,
+      "default_median": 1.0,
+      "non_default_mean": 0.5042,
+      "default_mean": 1.9961,
+      "u_statistic": 42465114.0,
+      "p_value": 0.0,
+      "rank_biserial_r": 0.4522
+    },
+    "max_delinquency": {
+      "non_default_median": 0.0,
+      "default_median": 2.0,
+      "non_default_mean": 0.2014,
+      "default_mean": 1.2743,
+      "u_statistic": 45311782.0,
+      "p_value": 0.0,
+      "rank_biserial_r": 0.4155
+    }
+  },
+  "correlations": [
+    {
+      "feature": "delinquent_months_count",
+      "pearson_r": 0.3984,
+      "spearman_rho": 0.3877,
+      "spearman_p_value": 0.0
+    },
+    {
+      "feature": "max_delinquency",
+      "pearson_r": 0.331,
+      "spearman_rho": 0.321,
+      "spearman_p_value": 0.0
+    },
+    {
+      "feature": "PAY_1",
+      "pearson_r": 0.3248,
+      "spearman_rho": 0.2922,
+      "spearman_p_value": 0.0
+    },
+    {
+      "feature": "PAY_2",
+      "pearson_r": 0.2636,
+      "spearman_rho": 0.2169,
+      "spearman_p_value": 0.0
+    },
+    {
+      "feature": "PAY_3",
+      "pearson_r": 0.2353,
+      "spearman_rho": 0.1948,
+      "spearman_p_value": 2.8242e-254
+    },
+    {
+      "feature": "avg_pay_amt",
+      "pearson_r": -0.1024,
+      "spearman_rho": -0.1741,
+      "spearman_p_value": 6.6063e-203
+    },
+    {
+      "feature": "PAY_4",
+      "pearson_r": 0.2166,
+      "spearman_rho": 0.1737,
+      "spearman_p_value": 7.6516e-202
+    },
+    {
+      "feature": "LIMIT_BAL",
+      "pearson_r": -0.1535,
+      "spearman_rho": -0.1696,
+      "spearman_p_value": 2.228e-192
+    },
+    {
+      "feature": "PAY_AMT1",
+      "pearson_r": -0.0729,
+      "spearman_rho": -0.1605,
+      "spearman_p_value": 2.959e-172
+    },
+    {
+      "feature": "PAY_5",
+      "pearson_r": 0.2041,
+      "spearman_rho": 0.159,
+      "spearman_p_value": 3.7318e-169
+    },
+    {
+      "feature": "PAY_6",
+      "pearson_r": 0.1869,
+      "spearman_rho": 0.1425,
+      "spearman_p_value": 6.7419e-136
+    },
+    {
+      "feature": "payment_to_bill_ratio",
+      "pearson_r": -0.0846,
+      "spearman_rho": -0.1354,
+      "spearman_p_value": 1.7601e-118
+    },
+    {
+      "feature": "avg_utilization",
+      "pearson_r": 0.1155,
+      "spearman_rho": 0.0919,
+      "spearman_p_value": 2.6931e-57
+    },
+    {
+      "feature": "utilization_m1",
+      "pearson_r": 0.0862,
+      "spearman_rho": 0.0729,
+      "spearman_p_value": 1.2042e-36
+    },
+    {
+      "feature": "avg_bill_amt",
+      "pearson_r": -0.0127,
+      "spearman_rho": -0.0268,
+      "spearman_p_value": 3.3572e-06
+    },
+    {
+      "feature": "BILL_AMT1",
+      "pearson_r": -0.0196,
+      "spearman_rho": -0.0253,
+      "spearman_p_value": 1.1479e-05
+    },
+    {
+      "feature": "AGE",
+      "pearson_r": 0.0139,
+      "spearman_rho": 0.0051,
+      "spearman_p_value": 0.37251
+    }
+  ],
+  "predictive_drivers": {
+    "train_size": 24000,
+    "test_size": 6000,
+    "logistic_regression": {
+      "roc_auc": 0.7372,
+      "pr_auc": 0.5001
+    },
+    "random_forest": {
+      "roc_auc": 0.7788,
+      "pr_auc": 0.561
+    },
+    "feature_rankings": [
+      {
+        "feature": "PAY_1",
+        "std_log_odds_coef": 0.2322,
+        "odds_ratio_per_1sd": 1.2614,
+        "rf_importance": 0.2748
+      },
+      {
+        "feature": "max_delinquency",
+        "std_log_odds_coef": 0.2772,
+        "odds_ratio_per_1sd": 1.3194,
+        "rf_importance": 0.1482
+      },
+      {
+        "feature": "delinquent_months_count",
+        "std_log_odds_coef": 0.7616,
+        "odds_ratio_per_1sd": 2.1417,
+        "rf_importance": 0.1309
+      },
+      {
+        "feature": "PAY_2",
+        "std_log_odds_coef": -0.1297,
+        "odds_ratio_per_1sd": 0.8784,
+        "rf_importance": 0.0918
+      },
+      {
+        "feature": "avg_utilization",
+        "std_log_odds_coef": 0.083,
+        "odds_ratio_per_1sd": 1.0865,
+        "rf_importance": 0.0565
+      },
+      {
+        "feature": "BILL_AMT1",
+        "std_log_odds_coef": 0.0673,
+        "odds_ratio_per_1sd": 1.0696,
+        "rf_importance": 0.0504
+      },
+      {
+        "feature": "PAY_AMT1",
+        "std_log_odds_coef": -0.1528,
+        "odds_ratio_per_1sd": 0.8583,
+        "rf_importance": 0.0418
+      },
+      {
+        "feature": "PAY_3",
+        "std_log_odds_coef": -0.0929,
+        "odds_ratio_per_1sd": 0.9113,
+        "rf_importance": 0.0417
+      },
+      {
+        "feature": "LIMIT_BAL",
+        "std_log_odds_coef": -0.2493,
+        "odds_ratio_per_1sd": 0.7794,
+        "rf_importance": 0.0406
+      },
+      {
+        "feature": "PAY_4",
+        "std_log_odds_coef": -0.0954,
+        "odds_ratio_per_1sd": 0.909,
+        "rf_importance": 0.0295
+      },
+      {
+        "feature": "AGE",
+        "std_log_odds_coef": 0.0527,
+        "odds_ratio_per_1sd": 1.0541,
+        "rf_importance": 0.029
+      },
+      {
+        "feature": "PAY_5",
+        "std_log_odds_coef": -0.1132,
+        "odds_ratio_per_1sd": 0.8929,
+        "rf_importance": 0.0264
+      },
+      {
+        "feature": "PAY_6",
+        "std_log_odds_coef": -0.1163,
+        "odds_ratio_per_1sd": 0.8902,
+        "rf_importance": 0.0188
+      },
+      {
+        "feature": "EDUCATION",
+        "std_log_odds_coef": -0.0547,
+        "odds_ratio_per_1sd": 0.9468,
+        "rf_importance": 0.0085
+      },
+      {
+        "feature": "SEX",
+        "std_log_odds_coef": -0.0612,
+        "odds_ratio_per_1sd": 0.9407,
+        "rf_importance": 0.0058
+      },
+      {
+        "feature": "MARRIAGE",
+        "std_log_odds_coef": -0.0696,
+        "odds_ratio_per_1sd": 0.9328,
+        "rf_importance": 0.0053
+      }
+    ]
+  },
+  "cohort_matrix": [
+    {
+      "limit_tier": "Rendah (<=50K)",
+      "recent_pay_status": "Tidak Aktif (-2)",
+      "clients": 174,
+      "defaults": 19,
+      "default_rate_pct": 10.92
+    },
+    {
+      "limit_tier": "Rendah (<=50K)",
+      "recent_pay_status": "Lunas Penuh (-1)",
+      "clients": 804,
+      "defaults": 207,
+      "default_rate_pct": 25.75
+    },
+    {
+      "limit_tier": "Rendah (<=50K)",
+      "recent_pay_status": "Revolving Tepat Waktu (0)",
+      "clients": 4205,
+      "defaults": 807,
+      "default_rate_pct": 19.19
+    },
+    {
+      "limit_tier": "Rendah (<=50K)",
+      "recent_pay_status": "Terlambat 1 Bulan (1)",
+      "clients": 1174,
+      "defaults": 496,
+      "default_rate_pct": 42.25
+    },
+    {
+      "limit_tier": "Rendah (<=50K)",
+      "recent_pay_status": "Terlambat 2+ Bulan (2+)",
+      "clients": 1319,
+      "defaults": 911,
+      "default_rate_pct": 69.07
+    },
+    {
+      "limit_tier": "Menengah Bawah (50K–140K)",
+      "recent_pay_status": "Tidak Aktif (-2)",
+      "clients": 305,
+      "defaults": 36,
+      "default_rate_pct": 11.8
+    },
+    {
+      "limit_tier": "Menengah Bawah (50K–140K)",
+      "recent_pay_status": "Lunas Penuh (-1)",
+      "clients": 1088,
+      "defaults": 233,
+      "default_rate_pct": 21.42
+    },
+    {
+      "limit_tier": "Menengah Bawah (50K–140K)",
+      "recent_pay_status": "Revolving Tepat Waktu (0)",
+      "clients": 4288,
+      "defaults": 568,
+      "default_rate_pct": 13.25
+    },
+    {
+      "limit_tier": "Menengah Bawah (50K–140K)",
+      "recent_pay_status": "Terlambat 1 Bulan (1)",
+      "clients": 911,
+      "defaults": 322,
+      "default_rate_pct": 35.35
+    },
+    {
+      "limit_tier": "Menengah Bawah (50K–140K)",
+      "recent_pay_status": "Terlambat 2+ Bulan (2+)",
+      "clients": 1022,
+      "defaults": 723,
+      "default_rate_pct": 70.74
+    },
+    {
+      "limit_tier": "Menengah Atas (140K–240K)",
+      "recent_pay_status": "Tidak Aktif (-2)",
+      "clients": 1028,
+      "defaults": 126,
+      "default_rate_pct": 12.26
+    },
+    {
+      "limit_tier": "Menengah Atas (140K–240K)",
+      "recent_pay_status": "Lunas Penuh (-1)",
+      "clients": 1965,
+      "defaults": 319,
+      "default_rate_pct": 16.23
+    },
+    {
+      "limit_tier": "Menengah Atas (140K–240K)",
+      "recent_pay_status": "Revolving Tepat Waktu (0)",
+      "clients": 3250,
+      "defaults": 291,
+      "default_rate_pct": 8.95
+    },
+    {
+      "limit_tier": "Menengah Atas (140K–240K)",
+      "recent_pay_status": "Terlambat 1 Bulan (1)",
+      "clients": 907,
+      "defaults": 252,
+      "default_rate_pct": 27.78
+    },
+    {
+      "limit_tier": "Menengah Atas (140K–240K)",
+      "recent_pay_status": "Terlambat 2+ Bulan (2+)",
+      "clients": 493,
+      "defaults": 338,
+      "default_rate_pct": 68.56
+    },
+    {
+      "limit_tier": "Tinggi (>240K)",
+      "recent_pay_status": "Tidak Aktif (-2)",
+      "clients": 1252,
+      "defaults": 184,
+      "default_rate_pct": 14.7
+    },
+    {
+      "limit_tier": "Tinggi (>240K)",
+      "recent_pay_status": "Lunas Penuh (-1)",
+      "clients": 1829,
+      "defaults": 195,
+      "default_rate_pct": 10.66
+    },
+    {
+      "limit_tier": "Tinggi (>240K)",
+      "recent_pay_status": "Revolving Tepat Waktu (0)",
+      "clients": 2994,
+      "defaults": 222,
+      "default_rate_pct": 7.41
+    },
+    {
+      "limit_tier": "Tinggi (>240K)",
+      "recent_pay_status": "Terlambat 1 Bulan (1)",
+      "clients": 696,
+      "defaults": 182,
+      "default_rate_pct": 26.15
+    },
+    {
+      "limit_tier": "Tinggi (>240K)",
+      "recent_pay_status": "Terlambat 2+ Bulan (2+)",
+      "clients": 296,
+      "defaults": 205,
+      "default_rate_pct": 69.26
+    }
+  ]
+}
