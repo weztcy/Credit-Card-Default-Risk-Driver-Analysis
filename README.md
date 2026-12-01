@@ -35,9 +35,9 @@ The analysis relies on a single flat-file retail credit card dataset containing 
 | Dataset | Source | Period | Rows | Columns | Format |
 |---|---|---|---|---|---|
 | [UCI_Credit_Card.csv](dataset/UCI_Credit_Card.csv) | UCI Credit Card Clients Portfolio (Raw) | 6-month history (`M6`–`M1`) + target month (Analysis Year: `2026`) | 30,000 | 25 | CSV |
-| [UCI_Credit_Card_cleaned.csv](dataset/UCI_Credit_Card_cleaned.csv) | Output of Stage 04 (`script/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 | 30 | CSV |
-| [UCI_Credit_Card_transformed.csv](dataset/UCI_Credit_Card_transformed.csv) | Output of Stage 05 (`script/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 | 50 | CSV |
-| [analysis_summary.json](dataset/analysis_summary.json) | Aggregated profiling, tests, and models (`script/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 (summary) | Multi-section JSON | JSON |
+| [UCI_Credit_Card_cleaned.csv](dataset/UCI_Credit_Card_cleaned.csv) | Output of Stage 04 (`scripts/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 | 30 | CSV |
+| [UCI_Credit_Card_transformed.csv](dataset/UCI_Credit_Card_transformed.csv) | Output of Stage 05 (`scripts/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 | 50 | CSV |
+| [analysis_summary.json](dataset/analysis_summary.json) | Aggregated profiling, tests, and models (`scripts/pipeline.py`) | 6-month history (`M6`–`M1`) + target month | 30,000 (summary) | Multi-section JSON | JSON |
 
 ## Tech Stack
 
@@ -69,7 +69,7 @@ The project follows the ten-stage Data Analytics standard workflow, with every s
 
 ## Data Cleaning
 
-Non-destructive data cleaning in [script/pipeline.py](script/pipeline.py) preserves the raw file intact and outputs [dataset/UCI_Credit_Card_cleaned.csv](dataset/UCI_Credit_Card_cleaned.csv) with 30,000 rows and 30 columns (25 original fields harmonized plus 2 raw audit backups and 3 audit flags).
+Non-destructive data cleaning in [scripts/pipeline.py](scripts/pipeline.py) preserves the raw file intact and outputs [dataset/UCI_Credit_Card_cleaned.csv](dataset/UCI_Credit_Card_cleaned.csv) with 30,000 rows and 30 columns (25 original fields harmonized plus 2 raw audit backups and 3 audit flags).
 
 | Issue Identified | Affected Scope | Cleaning Rule | Affected Count | Rationale |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ Stage 05 transforms the cleaned dataset into [dataset/UCI_Credit_Card_transforme
 
 1. Map numeric demographic codes (`SEX`, `EDUCATION`, `MARRIAGE`) and `PAY_1` statuses into readable analytical segment labels.
 2. Compute six-month billing (`avg_bill_amt`, `max_bill_amt`, `total_bill_amt`, `bill_trend_m6_to_m1`) and repayment (`avg_pay_amt`, `total_pay_amt`) summaries alongside utilization and coverage ratios.
-3. Validate segment totals in [script/validate_pipeline.py](script/validate_pipeline.py) to confirm every segmentation dimension sums exactly to 30,000 clients and 6,636 defaults.
+3. Validate segment totals in [scripts/validate_pipeline.py](scripts/validate_pipeline.py) to confirm every segmentation dimension sums exactly to 30,000 clients and 6,636 defaults.
 
 ## Statistical Analysis
 
@@ -147,16 +147,16 @@ rf_auc = roc_auc_score(y_test, rf.predict_proba(X_test)[:, 1])
 
 ## Data Pipeline & ETL
 
-The analytical workflow is orchestrated deterministically by [script/pipeline.py](script/pipeline.py), verified by [script/validate_pipeline.py](script/validate_pipeline.py), and served dynamically to the dashboard through [dashboard/python/backend/main.py](dashboard/python/backend/main.py).
+The analytical workflow is orchestrated deterministically by [scripts/pipeline.py](scripts/pipeline.py), verified by [scripts/validate_pipeline.py](scripts/validate_pipeline.py), and served dynamically to the dashboard through [dashboard/python/backend/main.py](dashboard/python/backend/main.py).
 
 ```mermaid
 flowchart LR
-    A["dataset/UCI_Credit_Card.csv (30,000 x 25)"] --> B["script/pipeline.py: Profiling & Non-Destructive Cleaning"]
+    A["dataset/UCI_Credit_Card.csv (30,000 x 25)"] --> B["scripts/pipeline.py: Profiling & Non-Destructive Cleaning"]
     B --> C["dataset/UCI_Credit_Card_cleaned.csv (30,000 x 30)"]
-    C --> D["script/pipeline.py: Feature Engineering & Statistical Tests"]
+    C --> D["scripts/pipeline.py: Feature Engineering & Statistical Tests"]
     D --> E["dataset/UCI_Credit_Card_transformed.csv (30,000 x 50)"]
     D --> F["dataset/analysis_summary.json"]
-    E & F --> G["script/validate_pipeline.py: Reconciliation Assertions"]
+    E & F --> G["scripts/validate_pipeline.py: Reconciliation Assertions"]
     E & F --> H["dashboard/python/backend/main.py (FastAPI)"]
     H --> I["dashboard/python/frontend/src/app/page.tsx (Next.js Dashboard)"]
 ```
@@ -329,12 +329,12 @@ All metrics, tables, and dashboard datasets can be regenerated directly from the
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
-   pip install -r script/requirements.txt
+   pip install -r scripts/requirements.txt
    ```
 2. **Execute the analytical pipeline and run reconciliation assertions:**
    ```powershell
-   python script/pipeline.py
-   python script/validate_pipeline.py
+   python scripts/pipeline.py
+   python scripts/validate_pipeline.py
    ```
 3. **Start the FastAPI analytical data service (Terminal 1):**
    ```powershell
@@ -356,7 +356,7 @@ Contributions that enhance statistical diagnostics, pipeline validation, or dash
 1. Fork the repository.
 2. Create a branch for the change.
 3. Make the changes.
-4. Validate or test the changes when applicable (including running `python script/validate_pipeline.py`).
+4. Validate or test the changes when applicable (including running `python scripts/validate_pipeline.py`).
 5. Commit and push the branch.
 6. Open a pull request with a clear explanation.
 
